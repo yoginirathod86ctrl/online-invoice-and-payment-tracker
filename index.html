@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Invoice and Payment Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Online Invoice and Payment Tracker</h1>
+  <div>
+    <button id="exportBtn" class="ghost">Export CSV</button>
+    <button id="newBtn">New invoice</button>
+  </div>
+</header>
+<main>
+  <section class="summary">
+    <div><span>Total billed</span><strong id="billed"></strong></div>
+    <div><span>Received</span><strong id="received"></strong></div>
+    <div><span>Pending</span><strong id="pending"></strong></div>
+    <div><span>Overdue</span><strong id="overdue"></strong></div>
+    <div class="meter"><i id="bar"></i></div>
+    <p id="rate"></p>
+  </section>
+  <nav>
+    <input id="search" type="search" placeholder="Search client or invoice number">
+    <div id="filters"></div>
+  </nav>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Invoice</th><th>Client</th><th>Due date</th><th>Amount</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<dialog id="formBox">
+  <form id="form">
+    <h2 id="formTitle"></h2>
+    <label>Client name<input name="client" required></label>
+    <label>Client email<input name="email" type="email"></label>
+    <div class="two">
+      <label>Invoice date<input name="date" type="date" required></label>
+      <label>Due date<input name="due" type="date" required></label>
+    </div>
+    <h3>Items</h3>
+    <div id="items"></div>
+    <button type="button" id="addItem" class="ghost">Add item</button>
+    <label>Tax (%)<input name="tax" type="number" min="0" max="100" step="0.01" value="18"></label>
+    <p class="total">Total: <b id="formTotal"></b></p>
+    <menu><button type="button" class="ghost close">Cancel</button><button>Save invoice</button></menu>
+  </form>
+</dialog>
+
+<dialog id="payBox">
+  <form id="payForm">
+    <h2>Record payment</h2>
+    <p id="payInfo"></p>
+    <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
+    <label>Method<select name="method"><option>UPI</option><option>Cash</option><option>Card</option><option>Bank transfer</option></select></label>
+    <label>Date<input name="date" type="date" required></label>
+    <menu><button type="button" class="ghost close">Cancel</button><button>Record payment</button></menu>
+  </form>
+</dialog>
+
+<dialog id="viewBox">
+  <div id="sheet"></div>
+  <menu><button class="ghost close">Close</button><button onclick="print()">Print / Save PDF</button></menu>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
